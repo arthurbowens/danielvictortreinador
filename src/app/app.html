@@ -5,12 +5,12 @@
         <img class="brand-logo" src="logo.png" width="120" height="64" alt="Daniel Victor Personal Trainer" />
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#especialidades">Especialidades</a>
+        <a href="#metodos">Métodos</a>
         <a href="#como-funciona">Como funciona</a>
-        <a href="#mfit">App MFIT</a>
         <a href="#planos">Planos</a>
-        <a href="#depoimentos">Depoimentos</a>
-        <a href="#consultoria">Consultoria</a>
+        <a href="#depoimentos">Resultados</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#duvidas">Dúvidas</a>
       </nav>
       <div class="nav-actions">
         <a
@@ -49,12 +49,12 @@
     [class.mobile-nav--open]="mobileMenuOpen()"
     aria-label="Menu mobile"
   >
-    <a href="#especialidades" (click)="closeMobileMenu()">Especialidades</a>
+    <a href="#metodos" (click)="closeMobileMenu()">Métodos</a>
     <a href="#como-funciona" (click)="closeMobileMenu()">Como funciona</a>
-    <a href="#mfit" (click)="closeMobileMenu()">App MFIT</a>
     <a href="#planos" (click)="closeMobileMenu()">Planos</a>
-    <a href="#depoimentos" (click)="closeMobileMenu()">Depoimentos</a>
-    <a href="#consultoria" (click)="closeMobileMenu()">Consultoria</a>
+    <a href="#depoimentos" (click)="closeMobileMenu()">Resultados</a>
+    <a href="#sobre" (click)="closeMobileMenu()">Sobre</a>
+    <a href="#duvidas" (click)="closeMobileMenu()">Dúvidas</a>
     <a
       class="btn btn-primary"
       [href]="whatsAppLink(msgHero)"
@@ -72,16 +72,16 @@
       <div class="hero-content">
         <div class="hero-badge">
           <span class="hero-badge-dot"></span>
-          Consultoria online personalizada
+          Consultoria de treinamento personalizado
         </div>
         <h1>
-          Treine com método.<br />
-          Evolua com <span>Daniel Victor</span>.
+          Seu objetivo merece um planejamento.<br />
+          Sua evolução merece <span>acompanhamento</span>.
         </h1>
         <p class="hero-lead">
-          Consultoria online feita para quem quer resultado de verdade, com foco em treinamento
-          feminino, reabilitação, hipertrofia e performance para corredores. Treinos no app MFIT,
-          vídeos exclusivos e acompanhamento que te coloca no controle da sua evolução.
+          Consultoria de treinamento personalizado para corrida, hipertrofia e retorno à atividade
+          física. Métodos próprios, planejamento individualizado, acompanhamento semanal e suporte
+          técnico para você treinar com mais orientação, confiança e consistência.
         </p>
         <div class="hero-actions">
           <a
@@ -90,18 +90,18 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            Quero minha consultoria
+            Quero começar minha consultoria
           </a>
-          <a class="btn btn-outline" href="#como-funciona">Ver como funciona</a>
+          <a class="btn btn-outline" href="#metodos">Conheça os métodos</a>
         </div>
         <div class="hero-trust">
           <div>
-            <strong>MFIT</strong>
-            Treinos com vídeo no app
+            <strong>3 métodos</strong>
+            Corrida, hipertrofia e retomada
           </div>
           <div>
-            <strong>YouTube</strong>
-            Técnicas explicadas por mim
+            <strong>Semanal</strong>
+            Acompanhamento e ajustes
           </div>
           <div>
             <strong>100% online</strong>
@@ -115,40 +115,79 @@
           <div class="hero-photo-ring" aria-hidden="true"></div>
           <img
             class="hero-photo"
-            src="foto1.jpeg"
+            src="daniel-retrato.jpg"
             width="400"
             height="400"
-            alt="Daniel Victor, personal trainer"
+            alt="Daniel Victor, treinador"
           />
-          <div class="hero-float hero-float--top">Hipertrofia &amp; performance</div>
-          <div class="hero-float hero-float--bottom">Treino feminino &amp; reabilitação</div>
+          <div class="hero-float hero-float--top">Corre Forte &amp; Construa</div>
+          <div class="hero-float hero-float--bottom">De Volta ao Movimento</div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section--blue" id="especialidades">
+  <section class="section section--blue" id="metodos">
     <div class="section-inner">
-      <span class="section-label">Para quem é</span>
-      <h2 class="section-title">Especialidades que transformam o seu treino</h2>
+      <div class="methods-intro">
+        <div>
+          <span class="section-label">Conheça seu método</span>
+          <h2 class="section-title">Um método para cada objetivo</h2>
+          <p class="section-desc">
+            Métodos próprios, cada um com planejamento individualizado, progressão estruturada e
+            acompanhamento semanal.
+          </p>
+        </div>
+        <img
+          class="methods-photo"
+          src="daniel-corrida.jpg"
+          width="1136"
+          height="1600"
+          alt="Daniel Victor em movimento de corrida"
+          loading="lazy"
+        />
+      </div>
+      <div class="card-grid card-grid--3">
+        @for (method of methods; track method.id) {
+          <article class="feature-card method-card" [id]="'metodo-' + method.id">
+            <p class="plan-tier">{{ method.name }}</p>
+            <h3>{{ method.tagline }}</h3>
+            <p>{{ method.description }}</p>
+            <ul class="method-list">
+              @for (item of method.items; track item) {
+                <li>
+                  <svg class="list-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {{ item }}
+                </li>
+              }
+            </ul>
+            <a
+              class="btn btn-ghost"
+              [href]="whatsAppLink(method.whatsappMessage)"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ method.ctaLabel }}
+            </a>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ferramentas">
+    <div class="section-inner">
+      <span class="section-label">Ecossistema de treinamento</span>
+      <h2 class="section-title">
+        Muito mais do que receber um treino. Você tem uma estrutura de acompanhamento.
+      </h2>
       <p class="section-desc">
-        Cada protocolo é pensado para o seu corpo, sua rotina e seu objetivo, do primeiro passo na
-        academia à linha de chegada da prova.
+        Sua consultoria conta com ferramentas complementares que facilitam o acesso ao treinamento,
+        ampliam o suporte técnico e tornam sua experiência mais completa.
       </p>
       <div class="card-grid card-grid--4">
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="12" cy="8.5" r="3.75" />
-              <path d="M6 20.5a6 6 0 0112 0" />
-            </svg>
-          </div>
-          <h3>Treinamento feminino</h3>
-          <p>
-            Periodização inteligente para construir força, shape e confiança, respeitando seu
-            ciclo, rotina e histórico.
-          </p>
-        </article>
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -156,10 +195,10 @@
               <path d="M12 8v8M8 12h8" />
             </svg>
           </div>
-          <h3>Reabilitação</h3>
+          <h3>Plataforma de saúde e fitness</h3>
           <p>
-            Retorno seguro ao movimento com mobilidade, alongamento e progressão técnica para você
-            treinar com autonomia.
+            Acesso individual a uma plataforma complementar com conteúdos educativos, atividades
+            físicas, materiais sobre hábitos saudáveis e conteúdos de saúde e qualidade de vida.
           </p>
         </article>
         <article class="feature-card">
@@ -170,23 +209,37 @@
               />
             </svg>
           </div>
-          <h3>Hipertrofia</h3>
+          <h3>Aplicativo MFIT</h3>
           <p>
-            Volume, intensidade e execução no ponto certo para ganhar massa muscular com consistência
-            e sem achismo.
+            Seu treinamento também poderá ser disponibilizado no MFIT, permitindo acompanhar
+            exercícios, séries, repetições e registrar sua evolução pelo aplicativo.
           </p>
         </article>
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12z" />
-              <path d="M6 12h7.5" />
+              <circle cx="12" cy="12" r="9" />
+              <path d="M10 8.5l5 3.5-5 3.5z" />
             </svg>
           </div>
-          <h3>Corredores</h3>
+          <h3>Biblioteca exclusiva de vídeos técnicos</h3>
           <p>
-            Treinos específicos que unem força, prevenção e performance, para você correr mais forte
-            e com menos risco de lesão.
+            Acesso a um canal exclusivo com vídeos demonstrativos produzidos pelo treinador,
+            explicando a execução dos exercícios, posicionamento, amplitude dos movimentos e erros
+            comuns. Uma ferramenta para facilitar o entendimento dos exercícios e proporcionar mais
+            segurança e autonomia durante o treinamento.
+          </p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 6.5h16v13H4zM4 10.5h16M8.5 4v4M15.5 4v4" />
+            </svg>
+          </div>
+          <h3>Acompanhamento semanal</h3>
+          <p>
+            Semanalmente, são realizadas análises da evolução, identificação de dificuldades e
+            orientações sobre a continuidade do planejamento, com ajustes quando necessários.
           </p>
         </article>
       </div>
@@ -196,31 +249,37 @@
   <section class="section process-section" id="como-funciona">
     <div class="section-inner">
       <span class="section-label">Passo a passo</span>
-      <h2 class="section-title">Como começa a sua jornada</h2>
-      <p class="section-desc">
-        Tudo começa com uma avaliação completa, para eu entender quem você é, onde quer chegar e
-        montar um plano que faça sentido na sua vida.
-      </p>
+      <h2 class="section-title">Como funciona a consultoria</h2>
       <div class="steps">
         <article class="step">
-          <h3>Anamnese detalhada</h3>
+          <h3>Avaliação inicial</h3>
           <p>
-            Você preenche a anamnese com histórico de saúde, rotina, experiência e objetivos. É a base
-            para um treino realmente individual.
+            Entendimento dos objetivos, histórico de treinamento, rotina, disponibilidade e
+            necessidades individuais.
           </p>
         </article>
         <article class="step">
-          <h3>Questionário de aptidão</h3>
+          <h3>Planejamento individualizado</h3>
           <p>
-            Avaliamos sua condição atual de forma segura e objetiva, alinhando carga, volume e
-            intensidade ao seu momento.
+            Elaboração do treinamento de acordo com o método escolhido e os objetivos definidos.
           </p>
         </article>
         <article class="step">
-          <h3>Fotos (opcional)</h3>
+          <h3>Acesso às ferramentas</h3>
           <p>
-            Se você se sentir à vontade, envia fotos para refinarmos postura, simetria e evolução ao
-            longo do acompanhamento.
+            Disponibilização do treinamento na plataforma e, conforme a preferência do aluno, no
+            MFIT. Liberação do acesso à biblioteca de vídeos técnicos e à plataforma complementar.
+          </p>
+        </article>
+        <article class="step">
+          <h3>Acompanhamento semanal</h3>
+          <p>Análise da execução, adaptação, dificuldades e evolução do aluno.</p>
+        </article>
+        <article class="step">
+          <h3>Reavaliação e evolução</h3>
+          <p>
+            Revisão periódica do planejamento e dos indicadores de evolução, conforme o plano
+            contratado.
           </p>
         </article>
       </div>
@@ -232,63 +291,99 @@
     </div>
   </section>
 
-  <section class="section" id="mfit">
+  <section class="section section--blue" id="planos">
     <div class="section-inner">
-      <div class="mfit-band">
-        <div>
-          <h2>Treinos no MFIT + conteúdo que ensina de verdade</h2>
-          <p>
-            Seus treinos são prescritos no aplicativo MFIT, com vídeos demonstrativos integrados ao
-            app. E quando você precisa ir além, tem os meus vídeos no YouTube: técnicas, detalhes de
-            cada exercício, mobilidades, alongamentos e reabilitação.
-          </p>
-          <ul class="mfit-list">
-            <li>
-              <svg class="list-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              Vídeos demonstrativos direto no app, na hora do treino
-            </li>
-            <li>
-              <svg class="list-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              Conteúdo produzido por mim no YouTube para aprofundar cada movimento
-            </li>
-            <li>
-              <svg class="list-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              Suporte completo para você treinar sozinha(o) com segurança e confiança
-            </li>
-          </ul>
-          <a
-            class="btn btn-ghost"
-            [href]="whatsAppLink(msgHero)"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Quero treinar no MFIT
-          </a>
-        </div>
-        <div class="mfit-visual">
-          <div class="mfit-visual-title">No app, na prática</div>
-          <p class="mfit-visual-copy">
-            Abriu o treino, viu o vídeo e executou com técnica. Mobilidade, aquecimento e
-            progressão já organizados para você focar no que importa: evoluir.
-          </p>
-        </div>
+      <span class="section-label">Planos de acompanhamento</span>
+      <h2 class="section-title">Escolha o tempo que deseja dedicar à sua evolução.</h2>
+      <p class="section-desc">
+        Todos os planos incluem treinamento individualizado, acompanhamento semanal e acesso às
+        ferramentas complementares da consultoria. A diferença está no período de acompanhamento,
+        na profundidade do planejamento e na quantidade de reavaliações.
+      </p>
+      <div class="plans-grid">
+        @for (plan of plans; track plan.id) {
+          <ng-container
+            [ngTemplateOutlet]="planCard"
+            [ngTemplateOutletContext]="{ $implicit: plan }"
+          />
+        }
       </div>
+      <p class="plans-note">
+        Valores totais referentes a todo o período de acompanhamento. As condições de pagamento
+        são informadas no atendimento pelo WhatsApp.
+      </p>
+
+      <div class="extra-service">
+        <span class="section-label">Serviço independente</span>
+        <ng-container
+          [ngTemplateOutlet]="planCard"
+          [ngTemplateOutletContext]="{ $implicit: kettlebellPlan }"
+        />
+      </div>
+
+      <p class="plans-motto">
+        <span>Resultado</span>
+        <span class="plans-motto-sep" aria-hidden="true"></span>
+        <span>Método</span>
+        <span class="plans-motto-sep" aria-hidden="true"></span>
+        <span>Constância</span>
+      </p>
     </div>
   </section>
 
+  <ng-template #planCard let-plan>
+    <article class="plan-card" [class.plan-card--recommended]="plan.recommended">
+      @if (plan.recommended) {
+        <span class="plan-badge">Recomendado</span>
+      }
+      <p class="plan-tier">{{ plan.name }}</p>
+      @if (plan.duration) {
+        <p class="plan-duration">{{ plan.duration }}</p>
+      }
+      <p class="plan-price">
+        <span class="plan-price-currency">R$</span> {{ plan.price }}
+        <span class="plan-price-period">{{ plan.priceSuffix }}</span>
+      </p>
+      <p class="plan-tagline">{{ plan.tagline }}</p>
+      @for (paragraph of plan.description; track paragraph) {
+        <p class="plan-desc">{{ paragraph }}</p>
+      }
+      <div class="plan-sections">
+        @for (section of plan.sections; track section.title) {
+          <h3>{{ section.title }}</h3>
+          <ul>
+            @for (item of section.items; track item) {
+              <li>
+                <svg class="list-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                {{ item }}
+              </li>
+            }
+          </ul>
+        }
+      </div>
+      @if (plan.closing) {
+        <p class="plan-closing">{{ plan.closing }}</p>
+      }
+      <a
+        class="btn btn-primary"
+        style="width: 100%"
+        [href]="whatsAppLink(plan.whatsappMessage)"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {{ plan.ctaLabel }}
+      </a>
+    </article>
+  </ng-template>
+
   <section class="section section--green" id="depoimentos">
     <div class="section-inner">
-      <span class="section-label">Depoimentos</span>
-      <h2 class="section-title">Quem treina, recomenda</h2>
+      <span class="section-label">Resultados e depoimentos</span>
+      <h2 class="section-title">Evolução construída com planejamento e acompanhamento.</h2>
       <p class="section-desc">
-        Relatos reais de alunos na consultoria. Deslize para o lado para ver o próximo depoimento.
-        Para cima e para baixo a página continua rolando normalmente.
+        Relatos reais de alunos da consultoria. Deslize para o lado para ver o próximo depoimento.
       </p>
 
       <div
@@ -374,102 +469,25 @@
     </div>
   </section>
 
-  <section class="section section--blue" id="planos">
+  <section class="section section--blue" id="sobre">
     <div class="section-inner">
-      <span class="section-label">Planos de consultoria online</span>
-      <h2 class="section-title">Seu objetivo merece uma estratégia personalizada.</h2>
-      <p class="section-desc">
-        Treinar com propósito vai além de escolher exercícios. É ter um planejamento estruturado,
-        uma estratégia adequada ao seu nível e acompanhamento profissional para evoluir com
-        segurança, consistência e resultados.
-      </p>
-      <p class="section-desc">
-        Conheça nossos planos e escolha aquele que melhor se encaixa nos seus objetivos e na sua
-        rotina.
-      </p>
-      <div class="plans-grid">
-        @for (plan of plans; track plan.id) {
-          <article class="plan-card">
-            <p class="plan-tier">{{ plan.name }}</p>
-            @if (plan.duration) {
-              <p class="plan-duration">{{ plan.duration }}</p>
-            }
-            <p class="plan-price">
-              <span class="plan-price-currency">R$</span> {{ plan.price }}
-              <span class="plan-price-period">{{ plan.priceSuffix }}</span>
-            </p>
-            <p class="plan-tagline">{{ plan.tagline }}</p>
-            @for (paragraph of plan.description; track paragraph) {
-              <p class="plan-desc">{{ paragraph }}</p>
-            }
-            <div class="plan-sections">
-              @for (section of plan.sections; track section.title) {
-                <h3>{{ section.title }}</h3>
-                <ul>
-                  @for (item of section.items; track item) {
-                    <li>
-                      <svg class="list-icon" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      {{ item }}
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
-            @if (plan.closing) {
-              <p class="plan-closing">{{ plan.closing }}</p>
-            }
-            <a
-              class="btn btn-primary"
-              style="width: 100%"
-              [href]="whatsAppLink(plan.whatsappMessage)"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Contratar {{ plan.name }}
-            </a>
-          </article>
-        }
-      </div>
-      <div class="plan-guide">
-        <h3>Qual plano combina com você?</h3>
-        <ul>
-          @for (plan of plans; track plan.id) {
-            <li><strong>{{ plan.name }}:</strong> {{ plan.fit }}</li>
-          }
-        </ul>
-      </div>
-      <p class="plans-motto">
-        <span>Resultado</span>
-        <span class="plans-motto-sep" aria-hidden="true"></span>
-        <span>Método</span>
-        <span class="plans-motto-sep" aria-hidden="true"></span>
-        <span>Constância</span>
-      </p>
-    </div>
-  </section>
-
-  <section class="section section--green" id="consultoria">
-    <div class="section-inner">
-      <span class="section-label">Sobre a consultoria</span>
-      <h2 class="section-title">Metodologia, proximidade e autonomia</h2>
       <div class="about-grid">
         <div class="about-copy">
+          <span class="section-label">Sobre o treinador</span>
+          <h2 class="section-title">
+            Treinamento com método, estratégia e acompanhamento individualizado.
+          </h2>
           <p>
-            Minha consultoria online nasceu para atender quem busca mais do que uma planilha genérica:
-            um caminho claro para treinar feminino, reabilitar com segurança, ganhar massa muscular ou
-            performar na corrida, com acompanhamento de quem vive o treino na prática.
+            Meu trabalho é desenvolver estratégias de treinamento de acordo com os objetivos,
+            necessidades e características de cada aluno.
           </p>
           <p>
-            A avaliação física começa com anamnese e questionário de aptidão. Se você quiser, complementamos
-            com fotos, sempre no seu ritmo e conforto. A partir daí, monto sua periodização no MFIT,
-            com vídeos no app e explicações no YouTube para você dominar cada exercício, mobilidade e
-            alongamento.
+            Acredito que bons resultados não dependem apenas de treinar mais, mas de ter
+            planejamento, consistência, orientação e acompanhamento.
           </p>
           <p>
-            Você não fica sozinha(o) na academia: tem método, conteúdo e suporte para evoluir com
-            consistência, onde estiver.
+            Por isso, desenvolvi métodos próprios para diferentes objetivos, integrando treinamento
+            individualizado, tecnologia e suporte técnico.
           </p>
           <a
             class="btn btn-primary"
@@ -480,41 +498,64 @@
             Começar agora pelo WhatsApp
           </a>
         </div>
-        <aside class="about-highlight">
-          <p>
-            “Treino sob medida, app na palma da mão e explicação em vídeo quando você precisa:
-            consultoria online pensada para quem quer resultado com técnica, segurança e liberdade.”
-          </p>
-        </aside>
+        <img
+          class="about-photo"
+          src="daniel-corpo-inteiro.jpg"
+          width="1182"
+          height="1600"
+          alt="Daniel Victor de braços cruzados"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="duvidas">
+    <div class="section-inner">
+      <span class="section-label">Perguntas frequentes</span>
+      <h2 class="section-title">Dúvidas sobre a consultoria</h2>
+      <div class="faq-list">
+        @for (item of faq; track item.question) {
+          <details class="faq-item">
+            <summary>{{ item.question }}</summary>
+            <p>{{ item.answer }}</p>
+          </details>
+        }
       </div>
     </div>
   </section>
 
   <section class="cta-final">
-    <div class="section-inner">
-      <h2>O próximo passo começa com uma decisão.</h2>
-      <p>
-        Você não precisa seguir um treino genérico ou tentar descobrir sozinho o que funciona. Com
-        uma estratégia individualizada, o treinamento passa a ter direção, propósito e critérios de
-        evolução.
-      </p>
-      <p>
-        Escolha seu plano e comece a construir sua melhor versão com acompanhamento profissional.
-      </p>
-      <a
-        class="btn btn-primary"
-        [href]="whatsAppLink(msgHero)"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Chamar no WhatsApp
-      </a>
+    <div class="section-inner cta-final-grid">
+      <img
+        class="cta-final-photo"
+        src="daniel-acenando.jpg"
+        width="1066"
+        height="1600"
+        alt="Daniel Victor acenando"
+        loading="lazy"
+      />
+      <div>
+        <h2>Sua evolução começa com uma decisão.</h2>
+        <p>
+          Escolha seu método, conheça as possibilidades de acompanhamento e comece a construir sua
+          jornada de evolução.
+        </p>
+        <a
+          class="btn btn-primary"
+          [href]="whatsAppLink(msgFooter)"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Fale com o treinador
+        </a>
+      </div>
     </div>
   </section>
 
   <footer class="site-footer">
     <img src="logo.png" width="100" height="54" alt="" aria-hidden="true" />
-    <p>© Daniel Victor · Personal Trainer · Consultoria Online</p>
+    <p>© Daniel Victor · Consultoria de Treinamento Personalizado</p>
   </footer>
 
   @if (anamneseChatOpen()) {
@@ -529,7 +570,7 @@
         <div class="anamnese-chat__profile">
           <img
             class="anamnese-chat__avatar"
-            src="foto1.jpeg"
+            src="daniel-retrato.jpg"
             width="44"
             height="44"
             alt="Foto de Daniel Victor"
@@ -611,7 +652,7 @@
       aria-controls="anamnese-assistant"
     >
       <span class="anamnese-fab__avatar-wrap">
-        <img class="anamnese-fab__avatar" src="foto1.jpeg" width="28" height="28" alt="" />
+        <img class="anamnese-fab__avatar" src="daniel-retrato.jpg" width="28" height="28" alt="" />
         <span class="anamnese-fab__online" aria-hidden="true"></span>
       </span>
       Assistente Daniel

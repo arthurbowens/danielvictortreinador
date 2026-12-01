@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, OnDestroy, signal } from '@angular/core';
 import {
   ANAMNESE_INTRO_LINES,
@@ -28,8 +29,8 @@ export interface Plan {
   description: string[];
   sections: PlanSection[];
   closing?: string;
-  /** Texto de "Qual plano combina com você?". */
-  fit: string;
+  ctaLabel: string;
+  recommended?: boolean;
   whatsappMessage: string;
 }
 
@@ -38,9 +39,24 @@ export interface PlanSection {
   items: string[];
 }
 
+export interface Method {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  items: string[];
+  ctaLabel: string;
+  whatsappMessage: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [NgTemplateOutlet],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -451,222 +467,218 @@ export class App implements OnDestroy {
   }
 
   readonly msgHero =
-    'Olá, Daniel Victor! Vim pelo site e quero começar minha consultoria online. Pode me contar como funciona?';
+    'Olá, Daniel Victor! Vim pelo site e quero começar minha consultoria. Podemos conversar sobre a avaliação inicial?';
 
   readonly msgPlanos =
-    'Olá! Gostaria de conhecer os planos da consultoria (Kettlebell Total, BASE, EVOLVE, ELITE, Diamante e Básico Anual) e saber qual combina com meu objetivo.';
+    'Olá! Gostaria de conhecer os planos de acompanhamento (Start, Performance e Elite) e saber qual combina com meu objetivo.';
 
   readonly msgAvaliacao =
     'Olá! Quero iniciar minha avaliação física (anamnese e questionário de aptidão). Como faço?';
 
   readonly msgFooter =
-    'Olá, Daniel Victor! Tenho uma dúvida sobre a consultoria online e gostaria de falar com você.';
+    'Olá, Daniel Victor! Tenho uma dúvida sobre a consultoria e gostaria de falar com você.';
+
+  readonly methods: Method[] = [
+    {
+      id: 'corre-forte',
+      name: 'Método Corre Forte',
+      tagline: 'Sua corrida merece mais do que quilômetros.',
+      description:
+        'Um planejamento de treinamento desenvolvido para corredores que desejam melhorar seu desempenho, desenvolver força, resistência e condicionamento físico.',
+      items: [
+        'Desenvolvimento de força para corredores.',
+        'Condicionamento físico e resistência.',
+        'Evolução do desempenho.',
+        'Planejamento e progressão do treinamento.',
+      ],
+      ctaLabel: 'Conheça o Corre Forte',
+      whatsappMessage:
+        'Olá, Daniel Victor! Quero conhecer o Método Corre Forte. Pode me explicar como funciona?',
+    },
+    {
+      id: 'construa',
+      name: 'Método Construa',
+      tagline: 'Construa sua melhor versão através do treinamento.',
+      description:
+        'Um método voltado para pessoas que buscam hipertrofia, desenvolvimento muscular, aumento de força e evolução física por meio de um planejamento individualizado.',
+      items: [
+        'Hipertrofia e desenvolvimento muscular.',
+        'Desenvolvimento de força e progressão de cargas.',
+        'Organização e periodização do treino.',
+      ],
+      ctaLabel: 'Conheça o Construa',
+      whatsappMessage:
+        'Olá, Daniel Victor! Quero conhecer o Método Construa. Pode me explicar como funciona?',
+    },
+    {
+      id: 'de-volta-ao-movimento',
+      name: 'Método De Volta ao Movimento',
+      tagline: 'Retome o movimento. Reconstrua sua confiança. Evolua no seu ritmo.',
+      description:
+        'Um planejamento individualizado para pessoas que desejam retomar a prática de exercícios, desenvolver condicionamento e melhorar sua capacidade de movimento, respeitando suas necessidades e limitações.',
+      items: [
+        'Retomada gradual da atividade física.',
+        'Desenvolvimento da mobilidade e condicionamento.',
+        'Progressão dos exercícios e respeito às necessidades individuais.',
+      ],
+      ctaLabel: 'Conheça o método',
+      whatsappMessage:
+        'Olá, Daniel Victor! Quero conhecer o Método De Volta ao Movimento. Pode me explicar como funciona?',
+    },
+  ];
 
   readonly plans: Plan[] = [
     {
-      id: 'kettlebell-total',
-      name: 'Kettlebell Total',
-      price: '147,90',
-      priceSuffix: '/mês',
-      tagline: 'Treinamento inteligente para quem busca praticidade, eficiência e liberdade para treinar.',
-      description: [
-        'O Kettlebell Total é um programa de treinamento personalizado com foco no uso do kettlebell e do peso corporal, ideal para adultos que desejam otimizar o tempo e treinar em casa ou na área de pesos livres da academia, sem depender de máquinas ou de uma grande variedade de equipamentos.',
-        'O planejamento é adaptado ao seu nível de condicionamento, às suas necessidades e aos seus objetivos, com acompanhamento profissional e progressão estruturada.',
-      ],
+      id: 'start',
+      name: 'Start',
+      duration: '3 meses',
+      price: '897,00',
+      priceSuffix: 'valor total',
+      tagline:
+        'Ideal para quem deseja iniciar um processo de evolução com planejamento e acompanhamento profissional.',
+      description: [],
       sections: [
         {
-          title: 'Protocolos de treinamento',
+          title: 'O que está incluído',
           items: [
-            'Força muscular: desenvolvimento da força e da capacidade de realizar movimentos com eficiência.',
-            'Condicionamento metabólico: sessões planejadas para aumentar a demanda energética e contribuir para o gasto calórico.',
-            'Mobilidade: exercícios voltados à melhora da amplitude de movimento e do controle corporal.',
-          ],
-        },
-        {
-          title: 'O que você recebe',
-          items: [
-            'Planejamento de treinamento individualizado.',
-            'Exercícios com kettlebell e peso corporal.',
-            'Prescrição de séries, repetições, intervalos e orientações de execução.',
-            'Biblioteca de vídeos com demonstrações das técnicas de execução com kettlebell.',
-            'Adaptações para iniciantes e praticantes intermediários.',
-            'Progressão planejada de acordo com sua evolução.',
-            'Acompanhamento profissional e ajustes no planejamento.',
-            'Atualização do treino a cada 30 dias.',
-            'Acesso à plataforma enquanto a assinatura estiver ativa.',
-            'Reunião ao vivo para esclarecer dúvidas e alinhar as estratégias do treinamento.',
+            'Avaliação inicial e treinamento individualizado.',
+            'Acompanhamento semanal e ajustes conforme necessidade.',
+            'Acesso à plataforma de saúde e fitness.',
+            'Treinamento no MFIT, conforme preferência.',
+            'Biblioteca exclusiva de vídeos técnicos.',
+            'Uma reavaliação programada.',
           ],
         },
       ],
-      closing: 'Praticidade para treinar. Estratégia para evoluir.',
-      fit: 'para quem busca praticidade e quer treinar com kettlebell e peso corporal.',
+      ctaLabel: 'Quero começar',
       whatsappMessage:
-        'Olá, Daniel Victor! Tenho interesse no plano Kettlebell Total (R$ 147,90/mês). Quero saber como começar.',
+        'Olá, Daniel Victor! Quero o plano Start (3 meses, R$ 897,00). Como faço para começar?',
     },
     {
-      id: 'base',
-      name: 'BASE',
-      price: '197,90',
-      priceSuffix: '/mês',
-      tagline: 'Treine com técnica. Evolua com propósito.',
-      description: [
-        'Um plano de consultoria para quem deseja desenvolver seu condicionamento físico com um treinamento individualizado, estruturado de acordo com seus objetivos, seu nível de experiência e sua rotina.',
-        'Aqui, cada etapa do treinamento tem um propósito: você sabe o que fazer, como executar os exercícios e como progredir ao longo do processo.',
-      ],
+      id: 'performance',
+      name: 'Performance',
+      duration: '6 meses',
+      price: '1.797,00',
+      priceSuffix: 'valor total',
+      tagline: 'Ideal para quem busca continuidade, consistência e evolução planejada.',
+      description: [],
       sections: [
         {
-          title: 'Indicado para objetivos como',
+          title: 'O que está incluído',
           items: [
-            'Hipertrofia muscular.',
-            'Preparação física complementar para corredores.',
-            'Retorno progressivo aos exercícios, respeitando as orientações de profissionais de saúde quando necessário.',
-            'Treinamento feminino personalizado.',
-            'Desenvolvimento do condicionamento físico e da força.',
-          ],
-        },
-        {
-          title: 'O que você recebe',
-          items: [
-            'Treinamento personalizado conforme seus objetivos e seu nível de condicionamento.',
-            'Planejamento estruturado com periodização do treinamento.',
-            'Estratégia de evolução dividida em fases, de acordo com as necessidades individuais.',
-            'Prescrição dos exercícios por meio do canal ou da plataforma definidos pelo personal trainer.',
-            'Biblioteca exclusiva de vídeos com demonstrações de exercícios e utilização de equipamentos.',
-            'Orientações sobre amplitude de movimento, controle da execução e erros comuns.',
-            'Diretrizes para progressão de cargas e ajuste da intensidade.',
-            'Atualização do planejamento de treino a cada 45 dias.',
-            'Relatórios de evolução e histórico do treinamento.',
-            'Acesso aos vídeos enquanto a assinatura estiver ativa.',
-            'Reunião ao vivo para feedback, esclarecimento de dúvidas e alinhamento das próximas estratégias.',
+            'Todos os benefícios do Start.',
+            'Planejamento de médio prazo.',
+            'Duas reavaliações programadas.',
+            'Análise periódica dos indicadores de evolução.',
+            'Ajustes periódicos e relatório simplificado de progresso.',
           ],
         },
       ],
-      closing: 'Um plano estruturado para transformar esforço em evolução consistente.',
-      fit: 'para quem deseja um treinamento individualizado, com periodização e acompanhamento profissional.',
+      ctaLabel: 'Quero evoluir',
+      recommended: true,
       whatsappMessage:
-        'Olá, Daniel Victor! Quero assinar o plano BASE (R$ 197,90/mês). Pode me orientar sobre o próximo passo?',
-    },
-    {
-      id: 'evolve',
-      name: 'EVOLVE',
-      price: '297,90',
-      priceSuffix: '/mês',
-      tagline: 'Treinamento e estratégia nutricional para uma abordagem mais completa.',
-      description: [
-        'Para quem deseja ir além do planejamento de treino e contar também com orientação nutricional profissional, integrando as estratégias de treinamento e alimentação.',
-        'O EVOLVE reúne todos os benefícios do plano BASE e acrescenta suporte nutricional realizado por profissional habilitado.',
-      ],
-      sections: [
-        {
-          title: 'Todos os benefícios do plano BASE, mais:',
-          items: [
-            'Acompanhamento nutricional individualizado.',
-            'Planejamento alimentar elaborado por nutricionista da equipe, conforme avaliação individual.',
-            'Anamnese e levantamento de informações relevantes para a elaboração do planejamento alimentar.',
-            'Atualização do planejamento de treino e do planejamento alimentar a cada 45 dias, conforme avaliação profissional e necessidade individual.',
-          ],
-        },
-      ],
-      closing: 'Treine com estratégia. Alimente seus objetivos. Evolua com consistência.',
-      fit: 'para quem quer integrar o treinamento a um planejamento alimentar elaborado por nutricionista.',
-      whatsappMessage:
-        'Olá, Daniel Victor! Tenho interesse no plano EVOLVE (R$ 297,90/mês). Quero saber como começar.',
+        'Olá, Daniel Victor! Quero o plano Performance (6 meses, R$ 1.797,00). Como faço para começar?',
     },
     {
       id: 'elite',
-      name: 'ELITE',
-      price: '397,90',
-      priceSuffix: '/mês',
-      tagline: 'Acompanhamento mais próximo para aprimorar sua execução e sua evolução.',
-      description: [
-        'Para quem deseja uma experiência mais completa, com todos os benefícios do plano EVOLVE e sessões ao vivo para trabalhar a técnica, esclarecer dúvidas e aperfeiçoar a prática dos exercícios.',
-      ],
-      sections: [
-        {
-          title: 'Todos os benefícios do plano EVOLVE, mais:',
-          items: [
-            'Duas aulas online por mês.',
-            'Uma hora de acompanhamento por videochamada, conforme a organização das sessões.',
-            'Análise da execução dos exercícios durante as aulas.',
-            'Correções técnicas ao vivo, dentro das possibilidades de observação por vídeo.',
-            'Feedback individualizado para aprimorar a qualidade e a eficiência dos movimentos.',
-            'Orientações práticas para melhorar o desempenho e aplicar as estratégias do treinamento.',
-            'Reuniões para esclarecer dúvidas e alinhar as próximas etapas do planejamento.',
-          ],
-        },
-      ],
-      closing: 'Mais proximidade, mais orientação e uma estratégia alinhada à sua evolução.',
-      fit: 'para quem busca todos os benefícios do EVOLVE com aulas online e acompanhamento técnico ao vivo.',
-      whatsappMessage:
-        'Olá, Daniel Victor! Quero o plano ELITE (R$ 397,90/mês). Como funciona a contratação?',
-    },
-    {
-      id: 'diamante',
-      name: 'Plano Diamante',
-      price: '1.497',
-      priceSuffix: 'à vista',
-      duration: '3 meses',
-      tagline: 'Periodização completa com acompanhamento de alto nível.',
-      description: ['Investimento único para 3 meses de consultoria com nutrição e análise de vídeos.'],
-      sections: [
-        {
-          title: 'O que você recebe',
-          items: [
-            'Periodização de 3 meses',
-            'Acompanhamento nutricional',
-            'Planejamento dividido em fases',
-            'Reavaliações periódicas',
-            'Comparação de evolução',
-            'Relatórios de acompanhamento',
-            'Ajustes individualizados conforme evolução',
-            'Estratégia de progressão de carga',
-            'Estratégia de cardio',
-            'Ajustes de volume e intensidade',
-            'Análise de vídeos de execução',
-            'Suporte via WhatsApp',
-            'Atendimento prioritário',
-            'Revisão de metas durante o processo',
-            'Planejamento das próximas etapas',
-            'Aula online 1x por mês',
-          ],
-        },
-      ],
-      fit: 'para quem quer 3 meses de periodização com acompanhamento nutricional e análise de vídeos.',
-      whatsappMessage:
-        'Olá, Daniel Victor! Quero contratar o Plano Diamante (3 meses, R$ 1.497 à vista). Pode me passar os detalhes?',
-    },
-    {
-      id: 'basico-anual',
-      name: 'Plano Básico Anual',
-      price: '2.997',
-      priceSuffix: 'à vista',
+      name: 'Elite',
       duration: '12 meses',
-      tagline: 'Um ano de planejamento e evolução contínua.',
-      description: ['Investimento à vista com periodização anual e acompanhamento de performance.'],
+      price: '3.397,00',
+      priceSuffix: 'valor total',
+      tagline:
+        'A experiência mais completa da consultoria, para quem deseja acompanhamento de longo prazo e planejamento anual.',
+      description: [],
       sections: [
         {
-          title: 'O que você recebe',
+          title: 'O que está incluído',
           items: [
-            'Planejamento anual',
-            'Periodização de 12 meses',
-            'Estratégia dividida em diferentes fases',
-            'Avaliações periódicas',
-            'Relatórios de evolução',
-            'Histórico completo do aluno',
-            'Ajustes contínuos do treinamento',
-            'Estratégias específicas para diferentes objetivos',
-            'Revisão periódica de metas',
-            'Acompanhamento de performance',
-            'Análise técnica de execução',
-            'Suporte prioritário',
-            'Planejamento das próximas fases',
-            'Aula online 1x no mês',
+            'Todos os benefícios do Performance.',
+            'Planejamento anual de treinamento.',
+            'Quatro reavaliações programadas.',
+            'Análise ampliada e relatório completo de evolução.',
+            'Planejamento de metas de curto, médio e longo prazo.',
+            'Prioridade de atendimento, dentro dos horários e prazos definidos.',
           ],
         },
       ],
-      fit: 'para quem quer um ano de planejamento, com periodização de 12 meses e acompanhamento de performance.',
+      ctaLabel: 'Quero meu acompanhamento Elite',
       whatsappMessage:
-        'Olá, Daniel Victor! Tenho interesse no Plano Básico Anual (12 meses, R$ 2.997 à vista). Como faço para começar?',
+        'Olá, Daniel Victor! Quero o plano Elite (12 meses, R$ 3.397,00). Como faço para começar?',
+    },
+  ];
+
+  /** Serviço independente, vendido à parte dos planos de acompanhamento. */
+  readonly kettlebellPlan: Plan = {
+    id: 'kettlebell-total',
+    name: 'Kettlebell Total',
+    price: '147,90',
+    priceSuffix: '/mês',
+    tagline: 'Treinamento inteligente para quem busca praticidade, eficiência e liberdade para treinar.',
+    description: [
+      'O Kettlebell Total é um programa de treinamento personalizado com foco no uso do kettlebell e do peso corporal, ideal para adultos que desejam otimizar o tempo e treinar em casa ou na área de pesos livres da academia, sem depender de máquinas ou de uma grande variedade de equipamentos.',
+      'O planejamento é adaptado ao seu nível de condicionamento, às suas necessidades e aos seus objetivos, com acompanhamento profissional e progressão estruturada.',
+    ],
+    sections: [
+      {
+        title: 'Protocolos de treinamento',
+        items: [
+          'Força muscular: desenvolvimento da força e da capacidade de realizar movimentos com eficiência.',
+          'Condicionamento metabólico: sessões planejadas para aumentar a demanda energética e contribuir para o gasto calórico.',
+          'Mobilidade: exercícios voltados à melhora da amplitude de movimento e do controle corporal.',
+        ],
+      },
+      {
+        title: 'O que você recebe',
+        items: [
+          'Planejamento de treinamento individualizado.',
+          'Exercícios com kettlebell e peso corporal.',
+          'Prescrição de séries, repetições, intervalos e orientações de execução.',
+          'Biblioteca de vídeos com demonstrações das técnicas de execução com kettlebell.',
+          'Adaptações para iniciantes e praticantes intermediários.',
+          'Progressão planejada de acordo com sua evolução.',
+          'Acompanhamento profissional e ajustes no planejamento.',
+          'Atualização do treino a cada 30 dias.',
+          'Acesso à plataforma enquanto a assinatura estiver ativa.',
+          'Reunião ao vivo para esclarecer dúvidas e alinhar as estratégias do treinamento.',
+        ],
+      },
+    ],
+    closing: 'Praticidade para treinar. Estratégia para evoluir.',
+    ctaLabel: 'Contratar Kettlebell Total',
+    whatsappMessage:
+      'Olá, Daniel Victor! Tenho interesse no Kettlebell Total (R$ 147,90/mês). Quero saber como começar.',
+  };
+
+  readonly faq: FaqItem[] = [
+    {
+      question: 'A consultoria é totalmente on-line?',
+      answer:
+        'Sim. O acompanhamento é realizado por meio das plataformas digitais utilizadas pela consultoria, com treinamento individualizado e acompanhamento semanal.',
+    },
+    {
+      question: 'Preciso utilizar o MFIT?',
+      answer:
+        'O treinamento também poderá ser disponibilizado no MFIT para quem preferir acompanhar os exercícios pelo aplicativo.',
+    },
+    {
+      question: 'Como funciona o acompanhamento semanal?',
+      answer:
+        'O aluno realiza atualizações periódicas sobre seu treinamento. O treinador analisa as informações e orienta os ajustes necessários.',
+    },
+    {
+      question: 'Como acesso os vídeos dos exercícios?',
+      answer:
+        'O aluno recebe acesso à biblioteca exclusiva de vídeos técnicos, organizada para facilitar a consulta e a execução dos movimentos.',
+    },
+    {
+      question: 'A consultoria inclui acompanhamento nutricional?',
+      answer:
+        'A consultoria disponibiliza conteúdos educativos gerais sobre saúde e hábitos saudáveis. A prescrição de dietas e o acompanhamento nutricional individualizado não fazem parte do serviço de treinamento.',
+    },
+    {
+      question: 'Posso renovar meu plano?',
+      answer:
+        'Sim. Ao término do período contratado, o aluno poderá conversar com o treinador sobre a continuidade do acompanhamento.',
     },
   ];
 }
